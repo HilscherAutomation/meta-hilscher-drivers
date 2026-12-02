@@ -36,7 +36,7 @@ PACKAGECONFIG ??= "${@bb.utils.contains('MACHINE_FEATURES', 'pci', 'pci', '' ,d)
                   tun"
 
 CIFX_SPI_CONFIGS ??= "Device=spidev0.0;Speed=25000000;Mode=0;ChunkSize=0;CSChange=0"
-PACKAGECONFIG[pci] = ",-DDISABLE_PCI=ON,libpciaccess,libpciaccess uionetx"
+PACKAGECONFIG[pci] = ",-DDISABLE_LIB_PCIACCESS=ON,libpciaccess,libpciaccess uionetx"
 PACKAGECONFIG[spm] = "-DHWIF=ON -DSPM_PLUGIN=ON"
 PACKAGECONFIG[tun] = "-DVIRTETH=ON"
 PACKAGECONFIG[irq] = ""
